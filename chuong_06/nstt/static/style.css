@@ -1,0 +1,80 @@
+body {
+    background: #f5f7fb;
+    color: #253248
+}
+
+.navbar {
+    background: #103f78 !important
+}
+
+.card {
+    border: 1px solid #e2e8f0;
+    border-radius: 12px
+}
+
+.book-cover {
+    height: 230px;
+    object-fit: contain;
+    background: #edf2f8;
+    padding: 10px
+}
+
+.cover-placeholder {
+    height: 230px;
+    background: #e7edf5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    font-size: 52px;
+    color: #74849a;
+    border-radius: 10px
+}
+
+.cover-placeholder small {
+    font-size: 13px
+}
+
+.cover-placeholder.large {
+    height: 420px
+}
+
+.admin-sidebar {
+    background: #1d2b43;
+    color: white;
+    min-height: 100vh;
+    width: 215px;
+    flex-shrink: 0
+}
+
+.admin-sidebar a {
+    display: block;
+    color: #e8efff;
+    text-decoration: none;
+    padding: 10px;
+    border-radius: 6px
+}
+
+.admin-sidebar a:hover {
+    background: #354865
+}
+
+.table {
+    vertical-align: middle
+}
+
+@media(max-width:700px) {
+    .admin-sidebar {
+        width: 132px;
+        font-size: 12px;
+        padding: 8px !important
+    }
+
+    .admin-sidebar h5 {
+        font-size: 15px
+    }
+
+    .admin-shell main {
+        min-width: 0
+    }
+}

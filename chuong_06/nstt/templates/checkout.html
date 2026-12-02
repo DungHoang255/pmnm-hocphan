@@ -1,0 +1,29 @@
+{% extends 'base.html' %}{% block title %}Thanh toán{% endblock %}{% block content %}
+<h2>Thông tin khách hàng</h2>
+<div class="row g-4">
+    <div class="col-lg-7">
+        <form method="post" novalidate class="card card-body shadow-sm">{{ form.hidden_tag() }}{% for field in
+            [form.customer,form.phone,form.email,form.address,form.note] %}<div class="mb-3">{{
+                field.label(class='form-label') }} {{ field(class='form-control' + (' is-invalid' if field.errors else
+                '')) }}{% for err in field.errors %}<div class="invalid-feedback d-block">{{ err }}</div>{% endfor %}
+            </div>{% endfor %}<div class="mb-3"><label class="form-label">Thanh toán</label>{% for subfield in
+                form.payment %}<div class="form-check">{{ subfield(class='form-check-input') }} {{
+                    subfield.label(class='form-check-label') }}</div>{% endfor %}</div><button
+                class="btn btn-primary">Xác nhận đặt hàng</button><a href="{{ url_for('cart') }}" class="btn btn-link">←
+                Quay lại giỏ hàng</a></form>
+    </div>
+    <div class="col-lg-5">
+        <div class="card card-body bg-light">
+            <h5>Đơn hàng của bạn</h5>{% for r in rows %}<div class="d-flex justify-content-between mb-2"><span>{{
+                    r.book.title }} × {{ r.qty }}</span><span>{{ r.amount|vnd }}</span></div>{% endfor %}
+            <hr>
+            <p class="d-flex justify-content-between"><span>Tạm tính</span><b>{{ subtotal|vnd }}</b></p>
+            <p class="d-flex justify-content-between"><span>Phí giao hàng</span><b>{{ 'Miễn phí' if not shipping else
+                    shipping|vnd }}</b></p><small>Miễn phí giao hàng khi tạm tính từ 200.000 đ</small>
+            <hr>
+            <h5 class="d-flex justify-content-between"><span>Tổng thanh toán</span><span class="text-danger">{{
+                    total|vnd }}</span></h5>
+        </div>
+    </div>
+</div>
+{% endblock %}

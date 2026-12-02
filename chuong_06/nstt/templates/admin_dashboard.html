@@ -1,0 +1,41 @@
+{% extends 'admin_base.html' %}{% block title %}Tổng quan{% endblock %}{% block content %}<h2>Tổng quan</h2>
+<div class="row g-3 mb-4">{% for title,value in [('Đầu sách',stats.books),('Đơn chờ xác nhận',stats.pending),('Doanh thu
+    tháng',stats.revenue|vnd),('Sắp hết hàng (≤5)',stats.low)] %}<div class="col-6 col-xl-3">
+        <div class="card card-body h-100"><small>{{ title }}</small>
+            <h3 class="mt-2 text-primary">{{ value }}</h3>
+        </div>
+    </div>{% endfor %}</div>
+<div class="row g-3">
+    <div class="col-lg-8">
+        <div class="card card-body">
+            <h5>5 đơn hàng mới nhất</h5>
+            <div class="table-responsive">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Mã</th>
+                            <th>Khách</th>
+                            <th>Tổng</th>
+                            <th>Trạng thái</th>
+                        </tr>
+                    </thead>
+                    <tbody>{% for o in recent %}<tr>
+                            <td><a href="{{ url_for('admin_order_detail',order_id=o.id) }}">#{{ o.id }}</a></td>
+                            <td>{{ o.customer }}</td>
+                            <td>{{ o.total|vnd }}</td>
+                            <td>{{ o.status }}</td>
+                        </tr>{% else %}<tr>
+                            <td colspan="4">Chưa có đơn hàng</td>
+                        </tr>{% endfor %}</tbody>
+                </table>
+            </div><a href="{{ url_for('admin_orders') }}">Xem tất cả đơn hàng →</a>
+        </div>
+    </div>
+    <div class="col-lg-4">
+        <div class="card card-body">
+            <h5>Sách sắp hết (≤5)</h5>{% for b in low %}<p class="d-flex justify-content-between"><a
+                    href="{{ url_for('admin_book_edit',book_id=b.id) }}">{{ b.title }}</a><span class="text-danger">{{
+                    b.stock }}</span></p>{% else %}<p>Không có</p>{% endfor %}
+        </div>
+    </div>
+</div>{% endblock %}

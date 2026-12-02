@@ -1,0 +1,25 @@
+{% extends 'base.html' %}{% block title %}Đặt hàng thành công{% endblock %}{% block content %}<div
+    class="card card-body shadow-sm">
+    <h2 class="text-success">✓ Đặt hàng thành công</h2>
+    <p>Mã đơn hàng: <strong>#{{ order.id }}</strong> — {{ order.status }}</p>
+    <p>Khách hàng: {{ order.customer }} · {{ order.phone }}</p>
+    <p>Giao đến: {{ order.address }}</p>
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Sách</th>
+                <th>Đơn giá lúc đặt</th>
+                <th>SL</th>
+                <th>Thành tiền</th>
+            </tr>
+        </thead>
+        <tbody>{% for i in order.items %}<tr>
+                <td>{{ i.title }}</td>
+                <td>{{ i.unit_price|vnd }}</td>
+                <td>{{ i.quantity }}</td>
+                <td>{{ (i.unit_price*i.quantity)|vnd }}</td>
+            </tr>{% endfor %}</tbody>
+    </table>
+    <p>Phí vận chuyển: {{ order.shipping|vnd }} · <strong>Tổng tiền: {{ order.total|vnd }}</strong></p><a
+        class="btn btn-primary" href="{{ url_for('books') }}">Tiếp tục mua sắm</a>
+</div>{% endblock %}

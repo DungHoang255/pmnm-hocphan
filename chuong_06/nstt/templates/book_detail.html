@@ -1,0 +1,28 @@
+{% extends 'base.html' %}{% block title %}{{ book.title }}{% endblock %}{% block content %}
+<nav class="mb-3"><a href="{{ url_for('books') }}">Sách</a> › {{ book.category.name }} › {{ book.title }}</nav>
+<div class="row g-4">
+    <div class="col-md-5">{% if book.cover %}<img class="img-fluid rounded shadow"
+            src="{{ url_for('static',filename='uploads/' ~ book.cover) }}" alt="Bìa {{ book.title }}">{% else %}<div
+            class="cover-placeholder large">📖<small>Ảnh bìa</small></div>{% endif %}</div>
+    <div class="col-md-7">
+        <h2>{{ book.title }}</h2>
+        <p>Tác giả: {{ book.author }} · NXB {{ book.publisher or 'Chưa cập nhật' }}{% if book.year %}, {{ book.year }}{%
+            endif %}</p>
+        <h3 class="text-danger">{{ book.price|vnd }}</h3>
+        <p>Danh mục: {{ book.category.name }}</p>
+        <p class="text-success">Còn {{ book.stock }} cuốn · Có thể thêm {{ available }} cuốn vào giỏ</p>
+        <p>{{ book.description }}</p>
+        <form method="post" action="{{ url_for('cart_add',book_id=book.id) }}"><input type="hidden" name="csrf_token"
+                value="{{ csrf_token() }}"><input type="hidden" name="next" value="{{ request.path }}"><label
+                class="form-label">Số lượng</label>
+            <div class="input-group mb-3" style="max-width:210px"><button class="btn btn-outline-primary" type="button"
+                    onclick="stepQty(-1)">−</button><input id="qty" class="form-control text-center" name="quantity"
+                    type="number" min="1" max="{{ available }}" value="1"><button class="btn btn-outline-primary"
+                    type="button" onclick="stepQty(1)">+</button></div><button class="btn btn-primary" {% if
+                available==0 %}disabled{% endif %}>🛒 Thêm vào giỏ hàng</button>
+        </form>
+    </div>
+</div>
+{% endblock %}{% block scripts %}
+<script>function stepQty(n) { const e = document.getElementById('qty'); e.value = Math.max(1, Math.min(Number(e.max), Number(e.value || 1) + n)); }</script>
+{% endblock %}

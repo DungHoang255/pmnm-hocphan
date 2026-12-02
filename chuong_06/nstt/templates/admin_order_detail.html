@@ -1,0 +1,46 @@
+{% extends 'admin_base.html' %}{% block title %}Đơn #{{ order.id }}{% endblock %}{% block content %}<h2>Đơn hàng #{{
+    order.id }} · {{ order.created_at|datetime_vi }}</h2>
+<div class="row g-3">
+    <div class="col-lg-8">
+        <div class="card card-body">
+            <h5>Khách hàng</h5>
+            <p>{{ order.customer }} · {{ order.phone }} · {{ order.email or 'Không có email' }}</p>
+            <p>{{ order.address }}</p>
+            <p>Thanh toán: {{ 'Tiền mặt khi nhận hàng' if order.payment=='COD' else 'Chuyển khoản' }}</p>
+            <p>Ghi chú: {{ order.note or 'Không có' }}</p>
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Sách</th>
+                        <th>Đơn giá</th>
+                        <th>SL</th>
+                        <th>Thành tiền</th>
+                    </tr>
+                </thead>
+                <tbody>{% for i in order.items %}<tr>
+                        <td>{{ i.title }}</td>
+                        <td>{{ i.unit_price|vnd }}</td>
+                        <td>{{ i.quantity }}</td>
+                        <td>{{ (i.unit_price*i.quantity)|vnd }}</td>
+                    </tr>{% endfor %}</tbody>
+            </table>
+            <p class="text-end">Phí giao hàng: {{ order.shipping|vnd }}</p>
+            <h5 class="text-end text-danger">Tổng cộng {{ order.total|vnd }}</h5><small>Đơn giá là giá tại thời điểm đặt
+                (OrderItem.unit_price).</small>
+        </div>
+    </div>
+    <div class="col-lg-4">
+        <div class="card card-body mb-3">
+            <h5>Trạng thái</h5>
+            <p>{{ order.status }}</p>{% if next_states %}<form method="post"
+                action="{{ url_for('admin_order_status',order_id=order.id) }}"><input type="hidden" name="csrf_token"
+                    value="{{ csrf_token() }}"><select name="status" class="form-select mb-2">{% for s in next_states %}
+                    <option value="{{ s }}">{{ s }}</option>{% endfor %}</select><button class="btn btn-primary">Cập
+                    nhật</button></form>{% endif %}
+        </div>
+        <div class="card card-body">
+            <h5>Lịch sử</h5>{% for h in order.histories %}<p class="mb-2"><small>{{ h.at|datetime_vi }}</small><br>{{
+                h.status }}</p>{% endfor %}
+        </div>
+    </div>
+</div>{% endblock %}

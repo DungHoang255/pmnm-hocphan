@@ -1,4 +1,4 @@
-from flask import Flask, render_template
+from flask import Flask, render_template, redirect, url_for
 from flask_sqlalchemy import SQLAlchemy
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 from sqlalchemy import String, func
@@ -98,6 +98,11 @@ def list_students():
     students = db.session.execute(db.select(Student)).scalars().all()
     # Trả về giao diện students.html và truyền biến students vào template
     return render_template("students.html", students=students)
+
+
+@app.get("/")
+def index():
+    return redirect(url_for("list_students"))
 
 
 if __name__ == "__main__":
